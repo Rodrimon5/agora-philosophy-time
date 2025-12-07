@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="ÁGORA-PHILOSOPHY TIME">
+    <meta name="theme-color" content="#001F3F">
+    <title>ÁGORA-PHILOSOPHY TIME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --navy: #001F3F;
+            --dark-navy: #0A1929;
+            --marble-white: #F5F1E8;
+            --marble-cream: #FFFDF8;
+            --terracotta: #C85A3A;
+            --bronze: #8B6F47;
+            --text-dark: #2C2C1F;
+            --text-light: #6B6B5F;
+            --border-gold: rgba(212, 175, 55, 0.2);
+        }
+
+        html, body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F5F1E8 0%, #EDEBE3 50%, #E8E0D0 100%);
+            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(212, 175, 55, 0.04) 20px, rgba(212, 175, 55, 0.04) 22px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-header {
+            background: linear-gradient(180deg, var(--navy) 0%, #0D2847 100%);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--gold);
+            flex-shrink: 0;
+        }
+
+        .app-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 0.15em;
+        }
+
+        .app-nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), rgba(212, 175, 55, 0.12));
+            color: var(--gold);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--navy);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+        }
+
+        .app-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .view {
+            display: none;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* PREGUNTA */
+        .question-card {
+            background: linear-gradient(135deg, #FFFDF8 0%, #F5F1E8 100%);
+            border: 4px solid var(--gold);
+            border-top: 10px solid var(--gold);
+            border-bottom: 10px solid var(--gold);
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 8px, transparent 8px, transparent 16px, var(--gold) 16px, var(--gold) 24px, transparent 24px, transparent 40px);
+            background-size: 64px 100%;
+        }
+
+        .question-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 8px, transparent 8px, transparent 16px, var(--gold) 16px, var(--gold) 24px, transparent 24px, transparent 40px);
+            background-size: 64px 100%;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 3px double var(--gold);
+            font-size: 11px;
+            color: var(--navy);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .question-title {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--navy);
+            margin: 24px 0;
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+            text-align: center;
+            padding: 24px 20px;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+        }
+
+        /* RESPUESTAS */
+        .answer-item {
+            background: linear-gradient(135deg, rgba(255, 253, 248, 0.95) 0%, rgba(245, 241, 232, 0.90) 100%);
+            border: 3px solid var(--gold);
+            border-left: 7px solid var(--gold);
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+        }
+
+        .answer-item::before {
+            content: '⬢';
+            position: absolute;
+            top: -14px;
+            left: 22px;
+            font-size: 18px;
+            color: var(--gold);
+            background: linear-gradient(135deg, #F5F1E8 0%, #EDEBE3 50%, #E8E0D0 100%);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+
+        .answer-item.user-answer {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(184, 134, 11, 0.12) 100%);
+            border: 3px solid var(--gold);
+            border-left: 7px solid var(--dark-gold);
+        }
+
+        .answer-item.user-answer::before {
+            content: '⭐';
+            font-size: 20px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-25px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .answer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px dotted rgba(212, 175, 55, 0.5);
+            font-size: 12px;
+        }
+
+        .answer-user {
+            font-weight: 900;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .answer-user::before {
+            content: '▸';
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .answer-time {
+            color: var(--text-light);
+            font-size: 10px;
+            font-style: italic;
+        }
+
+        .answer-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            padding: 16px 18px;
+            border-left: 5px solid var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            margin-top: 12px;
+        }
+
+        /* REPLIES */
+        .replies-container {
+            margin-top: 16px;
+            padding-top: 16px;
+            padding-left: 18px;
+            border-top: 2px dashed rgba(212, 175, 55, 0.4);
+            border-left: 4px solid var(--gold);
+            display: none;
+        }
+
+        .replies-container.show {
+            display: block;
+        }
+
+        .reply-card {
+            background: linear-gradient(135deg, rgba(255, 253, 248, 0.92) 0%, rgba(245, 241, 232, 0.88) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-left: 4px solid var(--gold);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            animation: slideIn 0.4s ease-out;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .reply-card::before {
+            content: '◆';
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            font-size: 12px;
+            color: var(--gold);
+            background: linear-gradient(135deg, #F5F1E8 0%, #EDEBE3 50%, #E8E0D0 100%);
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            box-shadow: 0 3px 8px rgba(212, 175, 55, 0.15);
+        }
+
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dotted rgba(212, 175, 55, 0.3);
+            font-size: 11px;
+        }
+
+        .reply-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bronze), #6B5B42);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--marble-white);
+            flex-shrink: 0;
+        }
+
+        .reply-name {
+            font-weight: 900;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .reply-time {
+            font-size: 9px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .reply-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            padding-left: 10px;
+        }
+
+        .toggle-replies-btn, .reply-btn {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--navy);
+            font-size: 11px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            border-radius: 0;
+            display: inline-block;
+        }
+
+        .toggle-replies-btn:hover, .reply-btn:hover {
+            background: rgba(212, 175, 55, 0.14);
+        }
+
+        /* BOTONES */
+        .btn-primary {
+            padding: 14px 28px;
+            border: 3px solid var(--gold);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05));
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            padding: 16px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .stat-box::before {
+            content: '◆';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: var(--gold);
+            background: linear-gradient(135deg, #F5F1E8 0%, #EDEBE3 50%, #E8E0D0 100%);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            box-shadow: 0 3px 8px rgba(212, 175, 55, 0.15);
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        /* MODALES */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: linear-gradient(135deg, #FFFDF8 0%, #F5F1E8 100%);
+            border: 3px solid var(--gold);
+            padding: 28px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .modal-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--navy);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-gold);
+            background: linear-gradient(135deg, rgba(255, 253, 248, 0.95), rgba(245, 241, 232, 0.90));
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input {
+            height: auto;
+            min-height: 40px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            border-width: 3px;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, rgba(255, 253, 248, 1), rgba(245, 241, 232, 1));
+        }
+
+        @media (max-width: 600px) {
+            .app-header { padding: 10px 12px; }
+            .app-logo { font-size: 14px; }
+            .app-main { padding: 12px; }
+            .modal-card { padding: 20px; }
+            .question-card { padding: 20px; }
+            .answer-item { padding: 16px 18px; }
+            .btn-primary { padding: 12px 20px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    
+        /* ═════════════════════════════════════════════ */
+        /*     NUEVA DECORACIÓN: CRISTAL Y METAL         */
+        /* ═════════════════════════════════════════════ */
+
+        /* FONDO CRISTALINO */
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #f8fafc 100%);
+            backdrop-filter: blur(0px);
+        }
+
+        /* PANELES DE CRISTAL */
+        .glass-panel {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 25px 0;
+            box-shadow: 
+                0 8px 32px rgba(0,31,63,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+            opacity: 0.3;
+        }
+        .glass-panel:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(0,31,63,0.2);
+        }
+
+        /* METAL BRILLANTE */
+        .metal-frame {
+            border: 2px solid transparent;
+            background: linear-gradient(white, rgba(255,255,255,0.6)) padding-box,
+                        linear-gradient(45deg, #D4AF37, #B8860B) border-box;
+            border-radius: 20px;
+            padding: 3px;
+            position: relative;
+        }
+
+        /* TIPOGRAFÍA CORPORATIVA */
+        .corporate-title {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            font-size: 2.2em;
+            text-align: center;
+            margin: 30px 0;
+            text-shadow: 0 4px 20px rgba(212,175,55,0.3);
+        }
+
+        /* BOTONES METÁLICOS */
+        .btn-metal {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            font-weight: 700;
+            color: #001F3F;
+            box-shadow: 
+                10px 10px 20px rgba(0,0,0,0.1),
+                -10px -10px 20px rgba(255,255,255,0.95),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-metal::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .btn-metal:hover::before { left: 100%; }
+        .btn-metal:hover {
+            box-shadow: 
+                5px 5px 15px rgba(0,0,0,0.15),
+                -5px -5px 15px rgba(255,255,255,0.98);
+            transform: translateY(-4px);
+        }
+
+        /* SEPARADORES LUMINOSOS */
+        .light-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            margin: 40px 0;
+            border-radius: 2px;
+            position: relative;
+        }
+        .light-divider::after {
+            content: '';
+            position: absolute;
+            top: -6px; left: 50%;
+            transform: translateX(-50%);
+            width: 12px; height: 12px;
+            background: #D4AF37;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #D4AF37;
+        }
+
+        /* EFECTO HOLOGRÁFICO */
+        .holo-effect {
+            position: relative;
+        }
+        .holo-effect::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #001F3F, #D4AF37);
+            border-radius: 26px;
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.6;
+            animation: holoShift 3s linear infinite;
+        }
+        @keyframes holoShift {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+</style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="app-logo">🏛️ ÁGORA</div>
+            <div class="app-nav">
+                <button class="nav-btn active" data-view="feed" title="Feed">📜</button>
+                <button class="nav-btn" data-view="perfil" title="Mi Perfil">👤</button>
+                <button class="nav-btn" data-view="stats" title="Estadísticas">📊</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- VIEW FEED -->
+            <div class="view active" id="view-feed">
+                <div class="question-card glass-panel metal-frame holo-effect">
+                    <div class="question-meta">
+                        <span>⬢ Pregunta del Día</span>
+                        <span>⭐ Ética</span>
+                    </div>
+                    <p class="question-title" id="preguntaTexto">¿Qué significa para ti vivir de forma auténtica?</p>
+                    <div style="margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn-primary btn-metal" id="abrirResponder">✍ Responder</button>
+                    </div>
+                </div>
+
+                <div id="respuestasContainer"></div>
+            </div>
+
+            <!-- VIEW PERFIL -->
+            <div class="view" id="view-perfil">
+                <div class="question-card glass-panel metal-frame holo-effect">
+                    <h2 style="font-family: Cinzel; font-size: 22px; margin-bottom: 20px; color: var(--navy);">👤 Mi Perfil</h2>
+
+                    <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05)); padding: 16px; border: 2px solid rgba(212, 175, 55, 0.2); margin-bottom: 20px; border-radius: 4px;">
+                        <p style="margin-bottom: 12px;"><strong>Usuario:</strong> <span id="perfilUsuario" style="color: var(--gold); font-weight: 700;">-</span></p>
+                        <p style="margin-bottom: 12px;"><strong>Nombre:</strong> <span id="perfilNombre" style="color: var(--navy); font-weight: 700;">-</span></p>
+                        <p style="margin-bottom: 0;"><strong>Registrado:</strong> <span id="perfilFecha" style="color: var(--text-light); font-size: 12px;">Hoy</span></p>
+                    </div>
+
+                    <button class="btn-primary btn-metal" id="cerrarSesion" style="width: 100%; background: rgba(200, 90, 58, 0.2); border-color: var(--terracotta); color: var(--terracotta);">🚪 Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <!-- VIEW ESTADÍSTICAS -->
+            <div class="view" id="view-stats">
+                <div style="margin-bottom: 24px;">
+                    <h2 style="font-family: Cinzel; font-size: 22px; margin-bottom: 16px; color: var(--navy);">📊 Tus Estadísticas</h2>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number" id="statRespuestas">0</div>
+                            <div class="stat-label">Respuestas</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="statReplies">0</div>
+                            <div class="stat-label">Replies</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="statTotal">0</div>
+                            <div class="stat-label">Total</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="statInteracciones">0</div>
+                            <div class="stat-label">Interacciones</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card glass-panel metal-frame holo-effect">
+                    <h3 style="font-family: Cinzel; font-size: 18px; margin-bottom: 16px; color: var(--navy);">📜 Tus Últimas Respuestas</h3>
+                    <div id="misRespuestasContainer" style="max-height: 400px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </main>
+
+        <div id="notificationsContainer" style="position: fixed; top: 70px; right: 16px; z-index: 999;"></div>
+    </div>
+
+    <!-- MODAL REGISTRO -->
+    <div class="modal-overlay active" id="modalRegistro">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>⬢ Bienvenido</h2>
+            </div>
+            <form id="formRegistro">
+                <div class="form-group">
+                    <label>Usuario *</label>
+                    <input type="text" id="regUsuario" placeholder="tu_usuario" required>
+                </div>
+                <div class="form-group">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="regNombre" placeholder="Tu nombre" required>
+                </div>
+                <button type="submit" class="btn-primary btn-metal" style="width: 100%;">✓ Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RESPONDER PREGUNTA -->
+    <div class="modal-overlay" id="modalResponder">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>✍ Tu Respuesta</h2>
+                <button class="modal-close" id="cerrarResponder">✕</button>
+            </div>
+            <form id="formResponder" onsubmit="handleResponderSubmit(event)">
+                <div class="form-group">
+                    <label>Tu Reflexión *</label>
+                    <textarea id="respuestaTexto" placeholder="Comparte tu pensamiento..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-metal" style="width: 100%;">✓ Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RESPONDER A RESPUESTA (REPLY) -->
+    <div class="modal-overlay" id="modalReply">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>💬 Responder</h2>
+                <button class="modal-close" id="cerrarModalReply">✕</button>
+            </div>
+            <div style="background: rgba(212, 175, 55, 0.12); padding: 12px; border: 2px solid rgba(212, 175, 55, 0.2); margin-bottom: 16px; border-radius: 4px; max-height: 80px; overflow-y: auto;">
+                <strong style="color: var(--navy);">Respondiendo a:</strong>
+                <p id="replyContext" style="margin-top: 8px; font-style: italic; color: var(--text-light); font-size: 11px;"></p>
+            </div>
+            <form id="formReply" onsubmit="handleReplySubmit(event)">
+                <div class="form-group">
+                    <label>Tu Respuesta *</label>
+                    <textarea id="replyTexto" placeholder="Comparte tu pensamiento..." required style="min-height: 100px;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-metal" style="width: 100%;">✓ Publicar Respuesta</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let usuario = JSON.parse(localStorage.getItem('usuarioAgora')) || null;
+        let respuestas = JSON.parse(localStorage.getItem('respuestasAgora')) || [];
+        let currentReplyAnswerId = null;
+
+        function switchView(viewName) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-view') === viewName) {
+                    btn.classList.add('active');
+                }
+            });
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById('view-' + viewName).classList.add('active');
+
+            if (viewName === 'perfil') {
+                actualizarPerfil();
+            } else if (viewName === 'stats') {
+                actualizarStats();
+            }
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchView(btn.getAttribute('data-view'));
+            });
+        });
+
+        function actualizarPerfil() {
+            if (usuario) {
+                document.getElementById('perfilUsuario').textContent = usuario.usuario;
+                document.getElementById('perfilNombre').textContent = usuario.nombre;
+            }
+        }
+
+        function actualizarStats() {
+            if (usuario) {
+                const misRespuestas = respuestas.filter(r => r.usuario === usuario.nombre);
+                const totalReplies = misRespuestas.reduce((sum, r) => sum + (r.replies ? r.replies.length : 0), 0);
+                const totalInteracciones = misRespuestas.length + totalReplies;
+
+                document.getElementById('statRespuestas').textContent = misRespuestas.length;
+                document.getElementById('statReplies').textContent = totalReplies;
+                document.getElementById('statTotal').textContent = misRespuestas.length + totalReplies;
+                document.getElementById('statInteracciones').textContent = totalInteracciones;
+
+                const container = document.getElementById('misRespuestasContainer');
+                if (misRespuestas.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 20px;">Aún no has respondido preguntas</p>';
+                } else {
+                    container.innerHTML = misRespuestas.map(r => `
+                        <div class="answer-item user-answer" style="margin-bottom: 12px;">
+                            <div class="answer-header">
+                                <span class="answer-user">Tú</span>
+                                <span class="answer-time">${r.fecha}</span>
+                            </div>
+                            <div class="answer-text">${r.texto.substring(0, 100)}${r.texto.length > 100 ? '...' : ''}</div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        document.getElementById('cerrarSesion').addEventListener('click', () => {
+            if (confirm('¿Cerrar sesión?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        });
+
+        function init() {
+            if (!usuario) {
+                document.getElementById('modalRegistro').classList.add('active');
+            } else {
+                document.getElementById('modalRegistro').classList.remove('active');
+                actualizarUI();
+            }
+        }
+
+        document.getElementById('formRegistro').addEventListener('submit', e => {
+            e.preventDefault();
+            usuario = {
+                usuario: document.getElementById('regUsuario').value.trim(),
+                nombre: document.getElementById('regNombre').value.trim()
+            };
+            localStorage.setItem('usuarioAgora', JSON.stringify(usuario));
+            document.getElementById('modalRegistro').classList.remove('active');
+            mostrarNotificacion('✨ Bienvenido', usuario.nombre, '🏛️');
+            actualizarUI();
+        });
+
+        document.getElementById('abrirResponder').addEventListener('click', () => {
+            document.getElementById('modalResponder').classList.add('active');
+            document.getElementById('respuestaTexto').focus();
+        });
+
+        document.getElementById('cerrarResponder').addEventListener('click', () => {
+            document.getElementById('modalResponder').classList.remove('active');
+            document.getElementById('formResponder').reset();
+        });
+
+        function handleResponderSubmit(event) {
+            event.preventDefault();
+            const texto = document.getElementById('respuestaTexto').value.trim();
+            if (!texto) {
+                mostrarNotificacion('❌ Error', 'Escribe tu respuesta', '⚠️');
+                return;
+            }
+            const respuesta = {
+                id: Date.now(),
+                usuario: usuario.nombre,
+                texto: texto,
+                fecha: new Date().toLocaleString('es-ES'),
+                replies: []
+            };
+            respuestas.unshift(respuesta);
+            localStorage.setItem('respuestasAgora', JSON.stringify(respuestas));
+            document.getElementById('modalResponder').classList.remove('active');
+            document.getElementById('formResponder').reset();
+            mostrarNotificacion('✓ Publicado', 'Tu respuesta fue compartida', '📝');
+            actualizarUI();
+        }
+
+        document.getElementById('cerrarModalReply').addEventListener('click', () => {
+            document.getElementById('modalReply').classList.remove('active');
+            document.getElementById('formReply').reset();
+            document.getElementById('replyTexto').value = '';
+            currentReplyAnswerId = null;
+        });
+
+        function handleReplySubmit(event) {
+            event.preventDefault();
+
+            if (!currentReplyAnswerId) {
+                mostrarNotificacion('❌ Error', 'No se seleccionó a qué responder', '⚠️');
+                return;
+            }
+
+            const textoReply = document.getElementById('replyTexto').value.trim();
+            if (!textoReply) {
+                mostrarNotificacion('❌ Error', 'Escribe tu respuesta', '⚠️');
+                return;
+            }
+
+            const answerIndex = respuestas.findIndex(r => r.id === currentReplyAnswerId);
+
+            if (answerIndex !== -1) {
+                if (!respuestas[answerIndex].replies) {
+                    respuestas[answerIndex].replies = [];
+                }
+
+                respuestas[answerIndex].replies.push({
+                    usuario: usuario.nombre,
+                    texto: textoReply,
+                    fecha: new Date().toLocaleString('es-ES')
+                });
+
+                localStorage.setItem('respuestasAgora', JSON.stringify(respuestas));
+
+                document.getElementById('modalReply').classList.remove('active');
+                document.getElementById('formReply').reset();
+                document.getElementById('replyTexto').value = '';
+
+                mostrarNotificacion('✓ Publicada', 'Tu respuesta fue compartida', '💬');
+                actualizarUI();
+
+                setTimeout(() => {
+                    toggleReplies(currentReplyAnswerId);
+                }, 200);
+
+                currentReplyAnswerId = null;
+            } else {
+                mostrarNotificacion('❌ Error', 'No se encontró la respuesta', '⚠️');
+            }
+        }
+
+        function toggleReplies(answerId) {
+            const container = document.getElementById('replies-' + answerId);
+            if (container) {
+                container.classList.toggle('show');
+            }
+        }
+
+        function abrirModalReply(answerId) {
+            const answer = respuestas.find(r => r.id === answerId);
+            if (answer) {
+                currentReplyAnswerId = answerId;
+                const context = '"' + answer.texto.substring(0, 80) + (answer.texto.length > 80 ? '..."' : '"');
+                document.getElementById('replyContext').textContent = context;
+                document.getElementById('replyTexto').value = '';
+                document.getElementById('modalReply').classList.add('active');
+                setTimeout(() => {
+                    document.getElementById('replyTexto').focus();
+                }, 100);
+            }
+        }
+
+        function mostrarNotificacion(titulo, mensaje, icono = '⬢') {
+            const container = document.getElementById('notificationsContainer');
+            const notif = document.createElement('div');
+            notif.style.cssText = 'background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%); color: var(--navy); padding: 16px 20px; border: 2px solid var(--navy); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3); margin-bottom: 8px; animation: slideInRight 0.4s ease-out; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; display: flex; gap: 10px; align-items: center; border-radius: 2px;';
+            notif.innerHTML = `<span>${icono}</span> <div><strong>${titulo}</strong><br>${mensaje}</div>`;
+            container.appendChild(notif);
+            setTimeout(() => notif.remove(), 5000);
+        }
+
+        function actualizarUI() {
+            const container = document.getElementById('respuestasContainer');
+            container.innerHTML = '';
+            if (respuestas.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 20px;">No hay respuestas aún. ¡Sé el primero!</p>';
+                return;
+            }
+
+            respuestas.forEach(r => {
+                const esUsuario = r.usuario === usuario.nombre;
+                const replies = r.replies || [];
+                const answerHTML = `
+                    <div class="answer-item ${esUsuario ? 'user-answer' : ''}" data-answer-id="${r.id}">
+                        <div class="answer-header">
+                            <span class="answer-user">${r.usuario}</span>
+                            <span class="answer-time">${r.fecha}</span>
+                        </div>
+                        <div class="answer-text">${r.texto}</div>
+                        <button class="toggle-replies-btn" onclick="toggleReplies(${r.id})" type="button">
+                            💬 ${replies.length > 0 ? replies.length + ' respuesta' + (replies.length > 1 ? 's' : '') : 'Responder'}
+                        </button>
+                        <div class="replies-container" id="replies-${r.id}">
+                            ${replies.map(reply => `
+                                <div class="reply-card">
+                                    <div class="reply-header">
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <div class="reply-avatar">${reply.usuario.substring(0, 2).toUpperCase()}</div>
+                                            <div>
+                                                <div class="reply-name">${reply.usuario}</div>
+                                                <div class="reply-time">${reply.fecha}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="reply-text">${reply.texto}</div>
+                                </div>
+                            `).join('')}
+                            <button class="reply-btn" onclick="abrirModalReply(${r.id})" type="button" style="width: 100%;">✍ Agregar Respuesta</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += answerHTML;
+            });
+        }
+
+        document.getElementById('modalResponder').addEventListener('click', e => {
+            if (e.target === document.getElementById('modalResponder')) {
+                document.getElementById('modalResponder').classList.remove('active');
+            }
+        });
+
+        document.getElementById('modalReply').addEventListener('click', e => {
+            if (e.target === document.getElementById('modalReply')) {
+                document.getElementById('modalReply').classList.remove('active');
+            }
+        });
+
+        init();
+    </script>
+</body>
+</html>
